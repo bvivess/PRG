@@ -51,20 +51,23 @@ public class ACT4_7_C {
     
     public static void afegeixUnAlien(int[][] tauler, int[] nau, ArrayList<int[]> aliens) {
         int[] pos;  // posicio 
-        boolean ok;
+        boolean ok = true;
 
         // Recorre 'aliens' per veure que 'pos' és correcta
         do {
             ok = true;
-            pos  = UtilitatsArrays.generaArray(2, FILA_INICIAL_ALIENS, NTAULER-1); // genera posició del alien
+            pos  = UtilitatsArrays.generaArray(2, 0, NTAULER-1); // genera posició del alien
             
-            // Recorre 'aliens' per veure que 'pos' és correcta
-            for (int[] p : aliens) {
-                if (Arrays.equals(p, pos)){
-                    ok = false;
-                    break;
+            if (pos[0] >= FILA_INICIAL_ALIENS)
+                // Recorre 'aliens' per veure que 'pos' és correcta
+                for (int[] p : aliens) {
+                    if (Arrays.equals(p, pos)){
+                        ok = false;
+                        break;
+                    }
                 }
-            }
+            else
+                ok = false;
         } while (!ok);
         
         // Afegeix alien
