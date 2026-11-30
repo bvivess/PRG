@@ -78,18 +78,10 @@ public class ACT4_7_C {
             case 4 -> { 
                 // nau ESQ
                 nau[1] = (nau[1] == 0 ? NTAULER-1 : --nau[1]); 
-
-                // aliens DRETA
-                for (int[] alien : aliens)
-                    alien[1] = (alien[1] == NTAULER-1 ? 0 : ++alien[1]);
             }
             case 6  -> { 
                 // nau DRETA
                 nau[1] = (nau[1] == NTAULER-1 ? 0 : ++nau[1]); 
-                
-                // aliens ESQ
-                for (int[] alien : aliens)
-                    alien[1] = (alien[1] == 0 ? NTAULER-1 : --alien[1]);
             }
             case 9 -> { // DISPARAR
                 // Cada dispar menja alien ?
@@ -109,6 +101,16 @@ public class ACT4_7_C {
                 }
             }
         }
+        
+        // Moviment aliens (aleatòriament DRETA, ESQ, no es mouen)
+        if (Math.random() < 0.33)
+            // aliens DRETA
+            for (int[] alien : aliens)
+                alien[1] = (alien[1] == NTAULER-1 ? 0 : ++alien[1]);
+        else if (Math.random() < 0.66)
+            // aliens ESQ
+            for (int[] alien : aliens)
+                alien[1] = (alien[1] == 0 ? NTAULER-1 : --alien[1]);
         return false;
     }
  
