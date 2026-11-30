@@ -1,4 +1,4 @@
-package CUC;
+package ACT4_9.src.EXAMEN;
 
 import java.util.Scanner;
 

@@ -5,7 +5,7 @@ import ACT4_1.UtilitatsArrays;
 import ACT4_2.UtilitatsMatrius;
 import ACT4_3.UtilitatsConsola;
 
-public class ACT4_6_D1 { 
+public class ACT4_7_B { 
     static int NTAULER;
     static int NMINES;
     static final int SIMBOL_BUIT = 0;

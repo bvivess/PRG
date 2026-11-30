@@ -1,4 +1,6 @@
-package CUC;
+package ACT4_9.src;
+
+
 
 /**
  * @author joan
@@ -6,26 +8,24 @@ package CUC;
 
 public class UtilitatsArrays {
     /**
-     * Mostra l'array de sencers que rep com a parĂ metre per pantalla
+     * Mostra l'array de sencers que rep com a paràmetre per pantalla
      *
-     * @param array L'array que contĂ© els valors que volem mostrar per pantalla.
+     * @param array L'array que conté els valors que volem mostrar per pantalla.
      */
     public static void mostraArray(int[] array) {
         String separador = "";
         System.out.print('[');
-
         for (int i = 0; i < array.length; i++) {
             System.out.print(separador + array[i]);
             separador = ", ";
         }
         System.out.println(']');
-
     }
 
     /**
-     * Mostra l'array de double que rep com a parĂ metre per pantalla
+     * Mostra l'array de double que rep com a paràmetre per pantalla
      *
-     * @param array L'array que contĂ© els valors que volem mostrar per pantalla.
+     * @param array L'array que conté els valors que volem mostrar per pantalla.
      */
     public static void mostraArray(boolean[] array) {
         String separador = "";
@@ -40,9 +40,9 @@ public class UtilitatsArrays {
     }
 
     /**
-     * Mostra l'array de double que rep com a parĂ metre per pantalla
+     * Mostra l'array de double que rep com a paràmetre per pantalla
      *
-     * @param array L'array que contĂ© els valors que volem mostrar per pantalla.
+     * @param array L'array que conté els valors que volem mostrar per pantalla.
      */
     public static void mostraArray(double[] array) {
         String separador = "";
@@ -57,9 +57,9 @@ public class UtilitatsArrays {
     }
 
     /**
-     * Mostra l'array de double que rep com a parĂ metre per pantalla
+     * Mostra l'array de double que rep com a paràmetre per pantalla
      *
-     * @param array L'array que contĂ© els valors que volem mostrar per pantalla.
+     * @param array L'array que conté els valors que volem mostrar per pantalla.
      */
     
     public static void mostraArray(String[] array) {
@@ -72,6 +72,7 @@ public class UtilitatsArrays {
         System.out.println(']');
     }
 
+    // ACT 4_1_2
     /**
      * Suma els sencers d'un array
      * @param array 
@@ -86,6 +87,7 @@ public class UtilitatsArrays {
         return suma;
     }
 
+    // ACT4_1_2
     /**
      * Suma els sencers d'un array
      * @param array 
@@ -98,12 +100,14 @@ public class UtilitatsArrays {
         return ((float) suma/(float) total);
     }
 
+    
+    // ACT4_1_4
     /**
      * Genera un array de sencers de la longitud demanada
      * @param longitud La longitud de l'array
      * @param minim, el min valor
      * @param maxim, el max valor
-     * @return L'array emplenat de forma aleatĂČria.
+     * @return L'array emplenat de forma aleatòria.
      */
     public static int[] generaArray(int longitud, int minim, int maxim) {
         int[] array = new int[longitud];
@@ -114,6 +118,7 @@ public class UtilitatsArrays {
         return array;
     }
      
+    //ACT4_1_5
     /**
      * Compara dos arrrays de sencers de qualsevol longitud
      *
