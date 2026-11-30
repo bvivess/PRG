@@ -17,6 +17,7 @@ public class ACT4_7_C {
         ArrayList<int[]> aliens = new ArrayList<>();  // [[m,n][k,l]...[a,b]] --> posició dels aliens
         int[] nau = new int[2];  // [a,b] és la posició de la nau en el tauler 
         int accio;  // Acció a realitzar
+        boolean aliensTAtrapen;
         
         inicialitzaJoc(tauler, nau, aliens);
         
@@ -24,17 +25,17 @@ public class ACT4_7_C {
             mostrarTauler(tauler, nau, aliens);
             accio = UtilitatsConsola.llegirSencer("PUNTUACIÓ: " + (NALIENS - aliens.size()) + ", 4:ESQUERRA, 6:DRETA, 9: DISPAR, 0:SORTIR: ");
 
-            if (executaAccio(tauler, nau, aliens, accio)) {
-                if (aliens.isEmpty()) {
-                    System.out.println("YOU WIN !!");
-                    accio = 0;
-                }
-            } else {
-                mostrarTauler(tauler, nau, aliens);
-                System.out.println("PUNTUACIÓ: " + (NALIENS - aliens.size()) + " YOU LOSE !!");
-                break;
-            }
-        } while (accio != 0);
+            aliensTAtrapen = executaAccio(tauler, nau, aliens, accio);
+            
+        } while (accio != 0 && !aliensTAtrapen && !aliens.isEmpty());
+        
+        // Final del joc
+        if (aliensTAtrapen)
+            System.out.println("GAME OVER: Els aliens t'han atrapat!!!");
+        else if (aliens.isEmpty())
+            System.out.println("GAME OVER: Has guanyat!!!");
+        else
+            System.out.println("GAME OVER: Partida finalitzada per l'usuari.");
     }
     
     public static void inicialitzaJoc(int[][] tauler, int[] nau, ArrayList<int[]> aliens) {
