@@ -51,7 +51,7 @@ public class ACT4_7_C {
     
     public static void afegeixUnAlien(int[][] tauler, int[] nau, ArrayList<int[]> aliens) {
         int[] pos;  // posicio 
-        boolean ok = true;
+        boolean ok;
 
         // Recorre 'aliens' per veure que 'pos' és correcta
         do {
