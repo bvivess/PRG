@@ -105,11 +105,11 @@ public class ACT4_7_C {
                 // Desprès de cada dispar, cal baixar cada alien en una fila
                 for (int[] alien : aliens)
                     if (--alien[0] == 0) {
-                        return false;
+                        return true;
                 }
             }
         }
-        return true;
+        return false;
     }
  
     public static void mostrarTauler(int[][] tauler, int[] nau, ArrayList<int[]> aliens) {
