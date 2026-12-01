@@ -105,7 +105,7 @@ public class ACT4_6_B3_FINAL {
                 cuc.add(novaPos);
                 fulles.remove(i);
                 return false;
-            }
+            } 
         }
         
         // Cuc es tropitja ?: el cap està on hi ha alguna de les parts del cuc

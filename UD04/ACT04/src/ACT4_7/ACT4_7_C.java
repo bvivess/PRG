@@ -75,7 +75,7 @@ public class ACT4_7_C {
     }
     
     public static boolean executaAccio(int[][] tauler, int[] nau, ArrayList<int[]> aliens, int accio) { 
-        int[] posNauEnemiga;
+        //int[] a;
         
         switch (accio) {
             case 4 -> { 
@@ -88,20 +88,22 @@ public class ACT4_7_C {
             }
             case 9 -> { // DISPARAR
                 // Cada dispar menja alien ?
-                for (int i=1; i < NTAULER; i++) {
-                    int[] posDispar = { i, nau[1] };
-                    for (int j=0; j < aliens.size(); j++) {
-                        posNauEnemiga = aliens.get(j);
-                        if (Arrays.equals(posNauEnemiga, posDispar)) 
-                            aliens.remove(j);
+                int j = 0;
+                ArrayList<int[]> aliens2 = new ArrayList<>();
+                aliens2.addAll(aliens);
+                for(int[] a : aliens2) {
+                    if (nau[1] == a[1]) {
+                        aliens.remove(j);
                     }
+                    j++;
                 }
-
+/*
                 // Desprès de cada dispar, cal baixar cada alien en una fila
                 for (int[] alien : aliens)
                     if (--alien[0] == 0) {
                         return true;
                 }
+                */
             }
         }
         
