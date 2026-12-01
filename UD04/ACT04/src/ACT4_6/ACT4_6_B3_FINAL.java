@@ -123,7 +123,7 @@ public class ACT4_6_B3_FINAL {
     }
  
     public static void mostrarTauler(char[][] tauler, ArrayList<int[]> cuc, ArrayList<int[]> fulles) {
-        String car="";
+        String car = "";
         
         netejaTauler(tauler);
         situaCuc(tauler, cuc);
