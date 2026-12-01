@@ -84,7 +84,6 @@ public class ACT4_6_B3_FINAL {
     }
     
     public static boolean cambiaPosicio(char[][] tauler, ArrayList<int[]> cuc, ArrayList<int[]> fulles, int accio) {  // torna 'true' si el 'cuc' es tropitja, 'false' en cas contrari
-        //int[] pos;
         int[] novaPos = { cuc.get(cuc.size() - 1)[0], 
                           cuc.get(cuc.size() - 1)[1] }; // posició actual del cap és la darrera posició de l'arraylist
         
@@ -100,14 +99,13 @@ public class ACT4_6_B3_FINAL {
         }
         
         // Cuc menja fulla ?: el cuc està on hi ha alguna fulla 
-        int i = 0;
-        for (int[] pos : fulles) {
-            if (Arrays.equals(pos, novaPos)) {
+        for (int i=0; i < fulles.size(); i++) {
+            int[] pos = fulles.get(i);
+            if (Arrays.equals(pos,novaPos)) {
                 cuc.add(novaPos);
                 fulles.remove(i);
                 return false;
             }
-            i++;
         }
         
         // Cuc es tropitja ?: el cap està on hi ha alguna part del cuc
