@@ -108,7 +108,7 @@ public class ACT4_6_B3_FINAL {
             }
         }
         
-        // Cuc es tropitja ?: el cap està on hi ha alguna part del cuc
+        // Cuc es tropitja ?: el cap està on hi ha alguna de les parts del cuc
         for (int[] pos : cuc) {
             if (Arrays.equals(pos, novaPos)) {
                 return true;
