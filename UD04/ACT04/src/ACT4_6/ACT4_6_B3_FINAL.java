@@ -101,7 +101,7 @@ public class ACT4_6_B3_FINAL {
         // Cuc menja fulla ?: el cuc està on hi ha alguna fulla 
         for (int i=0; i < fulles.size(); i++) {
             int[] pos = fulles.get(i);
-            if (Arrays.equals(pos,novaPos)) {
+            if (Arrays.equals(pos, novaPos)) {
                 cuc.add(novaPos);
                 fulles.remove(i);
                 return false;
@@ -110,7 +110,7 @@ public class ACT4_6_B3_FINAL {
         
         // Cuc es tropitja ?: el cap està on hi ha alguna part del cuc
         for (int[] pos : cuc) {
-            if (Arrays.equals(pos,novaPos)) {
+            if (Arrays.equals(pos, novaPos)) {
                 return true;
             }
         }
