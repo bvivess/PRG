@@ -106,6 +106,7 @@ public class ACT4_7_C {
         }
         
         // Moviment aliens (aleatòriament DRETA, ESQ, no es mouen)
+        /*
         if (Math.random() < 0.33)
             // aliens DRETA
             for (int[] alien : aliens)
@@ -114,6 +115,7 @@ public class ACT4_7_C {
             // aliens ESQ
             for (int[] alien : aliens)
                 alien[1] = (alien[1] == 0 ? NTAULER-1 : --alien[1]);
+        */
         return false;
     }
  
