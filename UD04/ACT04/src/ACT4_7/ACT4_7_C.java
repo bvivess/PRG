@@ -87,28 +87,19 @@ public class ACT4_7_C {
                 nau[1] = (nau[1] == NTAULER-1 ? 0 : ++nau[1]); 
             }
             case 9 -> { // DISPARAR
-                // Cada dispar menja alien ?
-                int j = 0;
-                ArrayList<int[]> aliens2 = new ArrayList<>();
-                aliens2.addAll(aliens);
-                for(int[] a : aliens2) {
-                    if (nau[1] == a[1]) {
-                        aliens.remove(j);
-                    }
-                    j++;
-                }
-/*
+                for(int[] alien : new ArrayList<>(aliens))  // es fa una còpia de l'ArrayList original en el 'for'
+                    if (nau[1] == alien[1])                 // per tal evitar l'error: "ConcurrentModificationException"
+                        aliens.remove(alien);  // s'elimina per valor i no per posició (índex)
+                                               // Eliminar per índex no és correcte ja que aquest canvia a la vegada que s'eliminen els elements de l'ArrayList                
                 // Desprès de cada dispar, cal baixar cada alien en una fila
                 for (int[] alien : aliens)
                     if (--alien[0] == 0) {
                         return true;
                 }
-                */
             }
         }
         
         // Moviment aliens (aleatòriament DRETA, ESQ, no es mouen)
-        /*
         if (Math.random() < 0.33)
             // aliens DRETA
             for (int[] alien : aliens)
@@ -117,7 +108,6 @@ public class ACT4_7_C {
             // aliens ESQ
             for (int[] alien : aliens)
                 alien[1] = (alien[1] == 0 ? NTAULER-1 : --alien[1]);
-        */
         return false;
     }
  
