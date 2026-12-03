@@ -7,9 +7,10 @@ public class ACT4_4_01 {
     public static void main(String[] args) {
         ArrayList<Integer> arrayL1 = new ArrayList<>();
         arrayL1.add(11); arrayL1.add(17); arrayL1.add(22); arrayL1.add(44); arrayL1.add(41);
+        long inici, fi;
 
         // SOLUCIÓ1
-        long inici = System.nanoTime();
+        inici = System.nanoTime();
 
         System.out.println(arrayL1.toString());
         for (int i = 0; i < arrayL1.size(); i++)
@@ -17,8 +18,8 @@ public class ACT4_4_01 {
                 arrayL1.remove(i);
         System.out.println(arrayL1.toString());
 
-        long fi = System.nanoTime();
-        System.out.println("Temps SOLUCIÓ1: " + (fi - inici) / 1_000.0 + " ?s");
+        fi = System.nanoTime();
+        System.out.println("Temps SOLUCIÓ1: " + (fi - inici) / 1_000.0 + " ns");
 
 
         // SOLUCIÓ2
@@ -34,7 +35,7 @@ public class ACT4_4_01 {
         System.out.println(arrayL2.toString());
 
         fi = System.nanoTime();
-        System.out.println("Temps SOLUCIÓ2: " + (fi - inici) / 1_000.0 + " ?s");
+        System.out.println("Temps SOLUCIÓ2: " + (fi - inici) / 1_000.0 + " ns");
 
 
         // SOLUCIÓ3
@@ -50,7 +51,7 @@ public class ACT4_4_01 {
         System.out.println(arrayL3.toString());
 
         fi = System.nanoTime();
-        System.out.println("Temps SOLUCIÓ3: " + (fi - inici) / 1_000.0 + " ?s");
+        System.out.println("Temps SOLUCIÓ3: " + (fi - inici) / 1_000.0 + " ns");
     }
     
 }
