@@ -39,7 +39,7 @@ public class Main {
             pacmanAtrapat = cambiaPosicio(tauler, pacman, SIMBOL_PACMAN, accio);
             // Cambiar la posició de cada fantasme :
             // per a cada 'fantasme'
-            //   accio = (int) (Math.random() * 4 + 1) * 2;  // genera aleatòriament una accio pel fantasme
+            //   accio = (int) (Math.random() * 4 + 1) * 2;  // genera aleatòriament una accio pel fantasme: 2, 4, 6, 8
             //   pacmanAtrapat = cambiaPosicio(tauler, fantasme, SIMBOL_FANTASME, accio);
             
         } while (accio != 0 && !pacmanAtrapat && NCOCOS > 0);
