@@ -8,6 +8,7 @@ package EX_1_2;
  * SIMBOL_FANTASMA --> 5 (" F ")
  * SIMBOL_COCO     --> 9 (" * ")
  */
+
 public class Main {
     static final int NTAULER = UtilitatsConsola.llegirSencer("Mida del tauler: ");
     static final int NMURS = UtilitatsConsola.llegirSencer("Numero de murs: ");
@@ -35,7 +36,12 @@ public class Main {
             accio = UtilitatsConsola.llegirSencer("Cocos restants: " + NCOCOS + " - ACCIONS: 8:ALT, 4:ESQUERRA, 6:DRETA, 2:BAIX; 0:SORTIR: ");
 
             // Cambiar la posició de Pacman 
-            pacmanAtrapat = cambiaPosicio(tauler, pacman, accio);
+            pacmanAtrapat = cambiaPosicio(tauler, pacman, SIMBOL_PACMAN, accio);
+            // Cambiar la posició de cada fantasme :
+            // per a cada 'fantasme'
+            //   accio = (int) (Math.random() * 4 + 1) * 2;  // genera aleatòriament una accio pel fantasme
+            //   pacmanAtrapat = cambiaPosicio(tauler, fantasme, SIMBOL_FANTASME, accio);
+            
         } while (accio != 0 && !pacmanAtrapat && NCOCOS > 0);
 
         /** Mostrar el resultat final:
@@ -60,6 +66,8 @@ public class Main {
          *    - murs,
          *    - fantasmes
         */
+        // Inicialitzar tauler
+        emplenarTauler(tauler);
         
         // Situam el Pac-Man
         int[] pos = UtilitatsArrays.generaArray(2, 0, NTAULER - 1);
@@ -90,39 +98,58 @@ public class Main {
     
     /**
      * Mou el Pac-Man; descompta NCOCOS si es menja un d'ells; retorna true si es tropitja un fantasme.
+     * @param tauler
+     * @param element
+     * @param SIMBOL_ELEMENT
+     * @param accio
+     * @return 
      */
-    public static boolean cambiaPosicio(int[][] tauler, int[] pacman, int accio) {
-        /** Calcula la nova posició de pacman i situa'l sobre el tauler
-         * tenint en compte si s'hi troba:
-         *   - murs: no cal moure, 
-         *   - fantasmes: es perd la partida
-         *   - coco: es dscompta NCOCOS
-        */
-        
+    public static boolean cambiaPosicio(int[][] tauler, int[] element, int SIMBOL_ELEMENT, int accio) {
         // 1. CALCULA LA NOVA POSICIÓ DE PACMAN EN UN ARRAY TEMPORAL, SENSE FER EL MOVIMENT
-        int[] novaPos = actualitzaElement(pacman, accio);
+        int[] novaPos = calculaNovaPosicio(element, accio);
        
         // 2. ACTUALITZAM EL MOVIMENT DEL PACMAN
-        boolean gameOver;
-        switch (tauler[novaPos[0]][novaPos[1]]) {
-            case SIMBOL_MUR -> 
-                gameOver = false;
-            case SIMBOL_FANTASME -> {
-                actualitzaMoviment(tauler, pacman, novaPos);
-                gameOver = true;
+        boolean gameOver = false;
+        
+        // Si el simbol a canviar és un PACMAN
+        if (SIMBOL_ELEMENT == SIMBOL_PACMAN)
+            /** Calcula la nova posició de pacman i situa'l sobre el tauler
+             * tenint en compte si s'hi troba:
+             *   - murs: no cal moure, 
+             *   - fantasmes: es perd la partida
+             *   - buit: moure el pacman; coco: es descompta NCOCOS
+            */
+            switch (tauler[novaPos[0]][novaPos[1]]) {
+                case SIMBOL_MUR -> 
+                    gameOver = false;
+                case SIMBOL_FANTASME -> {
+                    if (SIMBOL_ELEMENT == SIMBOL_PACMAN) {
+                        actualitzaTauler(tauler, element, novaPos, SIMBOL_ELEMENT);
+                        gameOver = true;
+                    } else
+                        gameOver = false;
+                }
+                default -> {  // SIMBOL_COCO, SIMBOL_BUIT
+                    if (tauler[novaPos[0]][novaPos[1]] == SIMBOL_COCO)
+                        NCOCOS--;
+                    actualitzaTauler(tauler, element, novaPos, SIMBOL_ELEMENT);
+                    gameOver = false;
+                }
             }
-            default -> {
-                if (tauler[novaPos[0]][novaPos[1]] == SIMBOL_COCO)
-                    NCOCOS--;
-                actualitzaMoviment(tauler, pacman, novaPos);
-                gameOver = false;
-            }
+        // Si el simbol a canviar és un FANTASME
+        else if (SIMBOL_ELEMENT == SIMBOL_FANTASME){
+            /** Calcula la nova posició d'un fantasme i situa'l sobre el tauler
+             * tenint en compte si s'hi troba:
+             *   - murs, cocos, fantasmes: no cal moure, 
+             *   - pacman: es perd la partida
+             *   - buit: moure el fantasme
+            */
         }
         
         return gameOver;
     }
     
-    private static int[] actualitzaElement(int[] element, int accio) {
+    private static int[] calculaNovaPosicio(int[] element, int accio) {
         int[] novaPos = {element[0], element[1]};
         
         switch (accio) {
@@ -135,11 +162,11 @@ public class Main {
         return novaPos;
     }
     
-    private static void actualitzaMoviment(int[][] tauler, int[] pacman, int[] novaPos) {
-        tauler[pacman[0]][pacman[1]] = SIMBOL_BUIT;
-        pacman[0] = novaPos[0];
-        pacman[1] = novaPos[1];
-        tauler[pacman[0]][pacman[1]] = SIMBOL_PACMAN;
+    private static void actualitzaTauler(int[][] tauler, int[] element, int[] novaPos, int SIMBOL) {
+        tauler[element[0]][element[1]] = SIMBOL_BUIT;
+        element[0] = novaPos[0];
+        element[1] = novaPos[1];
+        tauler[element[0]][element[1]] = SIMBOL;
     }
 
     public static void mostraTauler(int[][] tauler) {
@@ -165,5 +192,11 @@ public class Main {
             }
             System.out.println("|");
         }
+    }
+    
+    private static void emplenarTauler(int[][] tauler) {
+        for (int i = 0; i < NTAULER; i++)
+            for (int j = 0; j < NTAULER; j++)
+                tauler[i][j] = SIMBOL_BUIT;
     }
 }
