@@ -87,14 +87,8 @@ public class ACT4_7_C {
                 nau[1] = (nau[1] == NTAULER-1 ? 0 : ++nau[1]); 
             }
             case 9 -> { // DISPARAR
-                /*
-                for(int[] alien : new ArrayList<>(aliens))  // es fa una còpia de l'ArrayList original en el 'for'
-                    if (nau[1] == alien[1])                 // per tal evitar l'error: "ConcurrentModificationException"
-                        aliens.remove(alien);  // s'elimina per valor i no per posició (índex)
-                                               // Eliminar per índex no és correcte ja que aquest canvia a la vegada que s'eliminen els elements de l'ArrayList
-                */
-                for (int i = aliens.size() - 1; i >= 0; i--)
-                    if (nau[1] == aliens.get(i)[1])
+                for (int i = aliens.size() - 1; i >= 0; i--)  // recórrer l'ArrayList descendentment
+                    if (nau[1] == aliens.get(i)[1])           // per evitar el desplaçament d'indexos
                         aliens.remove(i);
                                            
                 // Desprès de cada dispar, cal baixar cada alien en una fila
