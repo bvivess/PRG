@@ -1,5 +1,7 @@
 package EX_1_3;
 
+import java.util.ArrayList;
+
 /**
  * Avaluació Arrays i Matrius: Mini Pac-Man (versió simplificada).
  * SIMBOL_BUIT     --> 0 ("   ")
@@ -15,20 +17,23 @@ public class Main {
     static int NCOCOS = UtilitatsConsola.llegirSencer("Numero de cocos: ");
     static final int NFANTASMES = UtilitatsConsola.llegirSencer("Numero de fantasmes: ");
 
-    static final int SIMBOL_BUIT = 0;
-    static final int SIMBOL_PACMAN = 1;
-    static final int SIMBOL_MUR = 3;
-    static final int SIMBOL_FANTASME = 5;
-    static final int SIMBOL_COCO = 9;
+    static final char SIMBOL_BUIT = ' ';
+    static final char SIMBOL_PACMAN = 'C';
+    static final char SIMBOL_MUR = '#';
+    static final char SIMBOL_FANTASME = 'F';
+    static final char SIMBOL_COCO = '*';
 
     public static void main(String[] args) {
-        int[][] tauler = new int[NTAULER][NTAULER];
+        char[][] tauler = new char[NTAULER][NTAULER];
         int[] pacman = new int[2];    // {fila, columna}
+        ArrayList<int[]> murs = new ArrayList<>();
+        ArrayList<int[]> cocos = new ArrayList<>();
+        ArrayList<int[]> fantasmes = new ArrayList<>();
 
         int accio;
         boolean pacmanAtrapat = false;
 
-        inicialitzaJoc(tauler, pacman);
+        inicialitzaJoc(tauler, pacman, murs, cocos, fantasmes);
 
         do {
             mostraTauler(tauler);
@@ -37,11 +42,13 @@ public class Main {
 
             // Cambiar la posició de Pacman 
             pacmanAtrapat = cambiaPosicio(tauler, pacman, SIMBOL_PACMAN, accio);
-            // Cambiar la posició de cada fantasme :
-            // per a cada 'fantasme'
-            //   accio = (int) (Math.random() * 4 + 1) * 2;  // genera aleatòriament una accio pel fantasme: 2, 4, 6, 8
-            //   pacmanAtrapat = cambiaPosicio(tauler, fantasme, SIMBOL_FANTASME, accio);
             
+            if (!pacmanAtrapat)
+                for (int[] fantasme : fantasmes) {
+                    accio = (int) (Math.random() * 4 + 1) * 2;  // genera aleatòriament una accio pel fantasme: 2, 4, 6, 8
+                    pacmanAtrapat = cambiaPosicio(tauler, fantasme, SIMBOL_FANTASME, accio);
+                    if (pacmanAtrapat) break;
+                }
         } while (accio != 0 && !pacmanAtrapat && NCOCOS > 0);
 
         /** Mostrar el resultat final:
@@ -59,7 +66,10 @@ public class Main {
             System.out.println("GAME OVER: Partida finalitzada per l'usuari.");
     }
 
-    public static void inicialitzaJoc(int[][] tauler, int[] pacman) {
+    public static void inicialitzaJoc(char[][] tauler, int[] pacman, 
+                                      ArrayList<int[]> murs, 
+                                      ArrayList<int[]> cocos, 
+                                      ArrayList<int[]> fantasmes) {
         /** Situar els elements del joc sobre el tauler: 
          *    - pacman,
          *    - cocos,
@@ -76,24 +86,26 @@ public class Main {
         tauler[pacman[0]][pacman[1]] = SIMBOL_PACMAN;
       
         // Situam els cocos en una casella buida
-        situaElements(tauler, NCOCOS, SIMBOL_COCO );
+        situaElements(tauler, NCOCOS, SIMBOL_COCO, cocos );
 
         // Situam els murs en una casella buida
-        situaElements(tauler, NMURS, SIMBOL_MUR);
+        situaElements(tauler, NMURS, SIMBOL_MUR, murs);
         
         // Situam els Fantasmes en una casella buida
-        situaElements(tauler, NFANTASMES, SIMBOL_FANTASME);
+        situaElements(tauler, NFANTASMES, SIMBOL_FANTASME, fantasmes);
     }
     
-    private static void situaElements(int[][] tauler, int NSIMBOLS, int SIMBOL ) {
+    private static void situaElements(char[][] tauler, int NSIMBOLS, char SIMBOL, ArrayList<int[]> elements ) {
         int[] pos;
+
         for (int i = 0; i < NSIMBOLS; i++) {
             do {
                 pos = UtilitatsArrays.generaArray(2, 0, NTAULER - 1);
             } while (tauler[pos[0]][pos[1]] != SIMBOL_BUIT);
 
+            elements.add(pos);
             tauler[pos[0]][pos[1]] = SIMBOL;
-        }        
+        }         
     }
     
     /**
@@ -104,7 +116,14 @@ public class Main {
      * @param accio
      * @return 
      */
-    public static boolean cambiaPosicio(int[][] tauler, int[] element, int SIMBOL_ELEMENT, int accio) {
+    public static boolean cambiaPosicio(char[][] tauler, int[] element, char SIMBOL_ELEMENT, int accio) {
+        /** Calcula la nova posició de pacman i situa'l sobre el tauler
+         * tenint en compte si s'hi troba:
+         *   - murs: no cal moure, 
+         *   - fantasmes: es perd la partida
+         *   - coco: es dscompta NCOCOS
+        */
+        
         // 1. CALCULA LA NOVA POSICIÓ DE PACMAN EN UN ARRAY TEMPORAL, SENSE FER EL MOVIMENT
         int[] novaPos = calculaNovaPosicio(element, accio);
        
@@ -123,13 +142,10 @@ public class Main {
                 case SIMBOL_MUR -> 
                     gameOver = false;
                 case SIMBOL_FANTASME -> {
-                    if (SIMBOL_ELEMENT == SIMBOL_PACMAN) {
                         actualitzaTauler(tauler, element, novaPos, SIMBOL_ELEMENT);
                         gameOver = true;
-                    } else
-                        gameOver = false;
                 }
-                default -> {  // SIMBOL_COCO, SIMBOL_BUIT
+                default -> {
                     if (tauler[novaPos[0]][novaPos[1]] == SIMBOL_COCO)
                         NCOCOS--;
                     actualitzaTauler(tauler, element, novaPos, SIMBOL_ELEMENT);
@@ -137,14 +153,25 @@ public class Main {
                 }
             }
         // Si el simbol a canviar és un FANTASME
-        else if (SIMBOL_ELEMENT == SIMBOL_FANTASME){
+        else if (SIMBOL_ELEMENT == SIMBOL_FANTASME)
             /** Calcula la nova posició d'un fantasme i situa'l sobre el tauler
              * tenint en compte si s'hi troba:
              *   - murs, cocos, fantasmes: no cal moure, 
              *   - pacman: es perd la partida
              *   - buit: moure el fantasme
             */
-        }
+             switch (tauler[novaPos[0]][novaPos[1]]) {
+                case SIMBOL_MUR, SIMBOL_COCO, SIMBOL_FANTASME -> 
+                    gameOver = false;
+                case SIMBOL_PACMAN -> {
+                    actualitzaTauler(tauler, element, novaPos, SIMBOL_ELEMENT);
+                    gameOver = true;
+                }
+                default -> {  // SIMBOL_BUIT
+                    actualitzaTauler(tauler, element, novaPos, SIMBOL_ELEMENT);
+                    gameOver = false;
+                }
+            }
         
         return gameOver;
     }
@@ -162,39 +189,23 @@ public class Main {
         return novaPos;
     }
     
-    private static void actualitzaTauler(int[][] tauler, int[] element, int[] novaPos, int SIMBOL) {
+    private static void actualitzaTauler(char[][] tauler, int[] element, int[] novaPos, char SIMBOL) {
         tauler[element[0]][element[1]] = SIMBOL_BUIT;
         element[0] = novaPos[0];
         element[1] = novaPos[1];
         tauler[element[0]][element[1]] = SIMBOL;
     }
 
-    public static void mostraTauler(int[][] tauler) {
-        /** Mostra el tauler segons:
-         *   SIMBOL_BUIT ? "   " (3 espais)
-         *   SIMBOL_PACMAN ? " C "
-         *   SIMBOL_MUR ? " # "
-         *   SIMBOL_FANTASMA ? " F "
-         *   SIMBOL_COCO ? " * " 
-        */
-        String car = "   ";
+    public static void mostraTauler(char[][] tauler) {
         for (int i = 0; i < NTAULER; i++) {
             System.out.print('|');
-            for (int j = 0; j < NTAULER; j++) {
-                switch (tauler[i][j]) {
-                    case SIMBOL_BUIT -> car = "   ";
-                    case SIMBOL_PACMAN -> car = " C ";
-                    case SIMBOL_MUR -> car = " # ";
-                    case SIMBOL_FANTASME -> car = " F ";
-                    case SIMBOL_COCO -> car = " * ";
-                }
-                System.out.print(car);
-            }
+            for (int j = 0; j < NTAULER; j++)
+                System.out.print(" " + tauler[i][j] + " ");
             System.out.println("|");
         }
     }
     
-    private static void emplenarTauler(int[][] tauler) {
+    private static void emplenarTauler(char[][] tauler) {
         for (int i = 0; i < NTAULER; i++)
             for (int j = 0; j < NTAULER; j++)
                 tauler[i][j] = SIMBOL_BUIT;
