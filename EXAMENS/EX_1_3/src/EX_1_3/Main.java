@@ -1,4 +1,4 @@
-package EX_1_2;
+package EX_1_3;
 
 /**
  * Avaluació Arrays i Matrius: Mini Pac-Man (versió simplificada).
