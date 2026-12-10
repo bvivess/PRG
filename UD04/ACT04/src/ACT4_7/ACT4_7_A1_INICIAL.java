@@ -4,7 +4,7 @@ import ACT4_1.UtilitatsArrays;
 import ACT4_2.UtilitatsMatrius;
 import ACT4_3.UtilitatsConsola;
 
-public class ACT4_7_A1 { 
+public class ACT4_7_A1_INICIAL { 
     static int NTAULER;
     static int NTORRES;
     static final int SIMBOL_BUIT = 0;
