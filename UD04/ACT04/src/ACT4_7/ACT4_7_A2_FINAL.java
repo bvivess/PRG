@@ -4,7 +4,7 @@ import ACT4_1.UtilitatsArrays;
 import ACT4_2.UtilitatsMatrius;
 import ACT4_3.UtilitatsConsola;
 
-public class ACT4_7_A2 { 
+public class ACT4_7_A2_FINAL { 
     static int NTAULER;
     static int NTORRES;
     static final int SIMBOL_BUIT = 0;
@@ -54,6 +54,14 @@ public class ACT4_7_A2 {
     }
     
     public static void mataTorre(int[][] tauler, int [] torre) {
+        for (int j = 0; j< NTAULER; j++) {
+            if (tauler[torre[0]][j] != SIMBOL_TORRE)
+                tauler[torre[0]][j] = SIMBOL_MATA;
+            else
+                if (j!=torre[1])
+                    System.out.println("Torre (" + torre[0] + ","+ torre[1] + ") mata a torre (" + torre[0] + "," + j + ")");
+        }
+        
         for (int i = 0; i< NTAULER; i++) {
             if (tauler[i][torre[1]] != SIMBOL_TORRE)
                 tauler[i][torre[1]] = SIMBOL_MATA;
@@ -62,13 +70,7 @@ public class ACT4_7_A2 {
                     System.out.println("Torre (" + torre[0] + ","+ torre[1] + ") mata a torre (" + i + "," + torre[1] + ")");
         }
         
-        for (int j = 0; j< NTAULER; j++) {
-            if (tauler[torre[0]][j] != SIMBOL_TORRE)
-                tauler[torre[0]][j] = SIMBOL_MATA;
-            else
-                if (j!=torre[1])
-                    System.out.println("Torre (" + torre[0] + ","+ torre[1] + ") mata a torre (" + torre[0] + "," + j + ")");
-        }
+        
     }
     
 }
