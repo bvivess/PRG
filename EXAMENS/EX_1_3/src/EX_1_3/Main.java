@@ -36,11 +36,7 @@ public class Main {
             
             // Cambiar la posició de cada fantasme
             if (!pacmanAtrapat)
-                for (int[] fantasme : fantasmes) {
-                    accio = (int) (Math.random() * 4 + 1) * 2;  // genera aleatòriament una accio pel fantasme: 2, 4, 6, 8
-                    pacmanAtrapat = cambiaPosicio(tauler, fantasme, SIMBOL_FANTASME, accio);
-                    if (pacmanAtrapat) break;
-                }
+                pacmanAtrapat = cambiaPosicioFantasmes(tauler, fantasmes);
         } while (accio != 0 && !pacmanAtrapat && NCOCOS > 0);
 
         /** Mostrar el resultat final:
@@ -57,7 +53,7 @@ public class Main {
         else
             System.out.println("GAME OVER: Partida finalitzada per l'usuari.");
     }
-
+    
     public static void inicialitzaJoc(char[][] tauler, int[] pacman, 
                                       ArrayList<int[]> murs, 
                                       ArrayList<int[]> cocos, 
@@ -104,6 +100,18 @@ public class Main {
             elements.add(pos);
             tauler[pos[0]][pos[1]] = SIMBOL;
         }         
+    }
+    
+    private static boolean cambiaPosicioFantasmes(char[][] tauler, ArrayList<int[]> fantasmes) {
+        int accio;
+        boolean pacmanAtrapat = false;
+        for (int[] fantasme : fantasmes) {
+            accio = (int) (Math.random() * 4 + 1) * 2;  // genera aleatòriament una accio pel fantasme: 2, 4, 6, 8
+            pacmanAtrapat = cambiaPosicio(tauler, fantasme, SIMBOL_FANTASME, accio);
+            if (pacmanAtrapat) 
+                break;
+        }
+        return pacmanAtrapat;
     }
     
     /**
@@ -158,7 +166,7 @@ public class Main {
              *   - pacman: es perd la partida
              *   - buit: moure el fantasme
             */
-             switch (tauler[novaPos[0]][novaPos[1]]) {
+            switch (tauler[novaPos[0]][novaPos[1]]) {
                 case SIMBOL_MUR, SIMBOL_COCO, SIMBOL_FANTASME -> 
                     gameOver = false;
                 case SIMBOL_PACMAN -> {
