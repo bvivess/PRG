@@ -86,6 +86,12 @@ public class Main {
         situaElements(tauler, NFANTASMES, SIMBOL_FANTASME);
     }
     
+    private static void emplenarTauler(int[][] tauler) {
+        for (int i = 0; i < NTAULER; i++)
+            for (int j = 0; j < NTAULER; j++)
+                tauler[i][j] = SIMBOL_BUIT;
+    }
+    
     private static void situaElements(int[][] tauler, int NSIMBOLS, int SIMBOL ) {
         int[] pos;
         for (int i = 0; i < NSIMBOLS; i++) {
@@ -194,10 +200,5 @@ public class Main {
             System.out.println("|");
         }
     }
-    
-    private static void emplenarTauler(int[][] tauler) {
-        for (int i = 0; i < NTAULER; i++)
-            for (int j = 0; j < NTAULER; j++)
-                tauler[i][j] = SIMBOL_BUIT;
-    }
+
 }

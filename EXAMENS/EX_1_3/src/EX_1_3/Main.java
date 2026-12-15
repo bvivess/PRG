@@ -86,6 +86,12 @@ public class Main {
         // Situam els Fantasmes en una casella buida
         situaElements(tauler, NFANTASMES, SIMBOL_FANTASME, fantasmes);
     }
+        
+    private static void emplenarTauler(char[][] tauler) {
+        for (int i = 0; i < NTAULER; i++)
+            for (int j = 0; j < NTAULER; j++)
+                tauler[i][j] = SIMBOL_BUIT;
+    }
     
     private static void situaElements(char[][] tauler, int NSIMBOLS, char SIMBOL, ArrayList<int[]> elements ) {
         int[] pos;
@@ -196,10 +202,5 @@ public class Main {
             System.out.println("|");
         }
     }
-    
-    private static void emplenarTauler(char[][] tauler) {
-        for (int i = 0; i < NTAULER; i++)
-            for (int j = 0; j < NTAULER; j++)
-                tauler[i][j] = SIMBOL_BUIT;
-    }
+
 }
