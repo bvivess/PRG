@@ -31,12 +31,10 @@ public class Main {
 
             accio = UtilitatsConsola.llegirSencer("Cocos restants: " + NCOCOS + " - ACCIONS: 8:ALT, 4:ESQUERRA, 6:DRETA, 2:BAIX; 0:SORTIR: ");
 
-            // Cambiar la posició de Pacman 
-            pacmanAtrapat = cambiaPosicio(tauler, pacman, SIMBOL_PACMAN, accio);
+            // Cambiar la posició de Pacman, Cambiar la posició de cada fantasme
+            pacmanAtrapat = cambiaPosicio(tauler, pacman, SIMBOL_PACMAN, accio) ||
+                            cambiaPosicioFantasmes(tauler, fantasmes);
             
-            // Cambiar la posició de cada fantasme
-            if (!pacmanAtrapat)
-                pacmanAtrapat = cambiaPosicioFantasmes(tauler, fantasmes);
         } while (accio != 0 && !pacmanAtrapat && NCOCOS > 0);
 
         /** Mostrar el resultat final:
