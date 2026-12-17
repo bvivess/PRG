@@ -31,7 +31,7 @@ public class Main {
 
             accio = UtilitatsConsola.llegirSencer("Cocos restants: " + NCOCOS + " - ACCIONS: 8:ALT, 4:ESQUERRA, 6:DRETA, 2:BAIX; 0:SORTIR: ");
 
-            // Cambiar la posició de Pacman, Cambiar la posició de cada fantasme
+            // Cambia la posició del Pacman i cambia la posició de cada fantasme
             pacmanAtrapat = cambiaPosicio(tauler, pacman, SIMBOL_PACMAN, accio) ||
                             cambiaPosicioFantasmes(tauler, fantasmes);
             
